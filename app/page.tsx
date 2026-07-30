@@ -15,11 +15,11 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-[1.6rem] bg-[linear-gradient(180deg,#ffffff_0%,#f6fbff_100%)]">
                   <Image
                     priority
-                    alt="National SARD-ILD Symposium"
+                    alt="Pulmonary Fibrosis Symposium, Varanasi — save the date"
                     className="h-auto w-full object-contain"
-                    height={3368}
+                    height={2481}
                     src={EVENT_IMAGE_PATH}
-                    width={2382}
+                    width={1749}
                   />
                 </div>
               </CardContent>

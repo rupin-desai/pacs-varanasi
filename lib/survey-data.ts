@@ -1,5 +1,5 @@
-// First-page image rendered from the SARD-ILD symposium agenda PDF.
-export const EVENT_IMAGE_PATH = "/agenda-page-1.jpg";
+// First-page image rendered from the Varanasi symposium save-the-date PDF.
+export const EVENT_IMAGE_PATH = "/varanasi-page-1.jpg";
 
 export const SURVEY_TITLE = "SARD-ILD National Symposium";
 export const SURVEY_SUBTITLE = "Post Meeting Survey";
