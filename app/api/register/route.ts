@@ -18,11 +18,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const message =
-      error instanceof Error
-        ? error.message
-        : "We could not save your registration right now.";
+    // Anything else is a server/database problem: log it, but never leak the
+    // internal message (connection strings, hostnames) to the browser.
+    console.error("Registration failed", error);
 
-    return NextResponse.json({ error: message }, { status: 400 });
+    return NextResponse.json(
+      { error: "We could not save your registration right now. Please try again." },
+      { status: 500 }
+    );
   }
 }

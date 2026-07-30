@@ -6,8 +6,11 @@ import {
 import { registrationSchema } from "@/lib/validation";
 
 export async function createRegistration(payload: unknown) {
-  await ensureDatabaseIndexes();
+  // Validate before touching the database so a connection problem can never
+  // mask (or be reported instead of) a field error.
   const values = registrationSchema.parse(payload);
+
+  await ensureDatabaseIndexes();
   const registrations = await getRegistrationsCollection();
   const now = new Date();
 
