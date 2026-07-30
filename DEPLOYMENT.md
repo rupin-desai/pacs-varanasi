@@ -73,17 +73,17 @@ Expected result:
 
 - build completes successfully
 - app starts on port `3000`
-- `/` shows the agenda first-page image, the name-entry gate, and (after entering a name) the survey
+- `/` shows the save-the-date image and the registration form
 - `/admin/login` shows the admin sign-in page
 
 ## 7. Smoke-test checklist
 
-1. Open `/` and confirm the agenda first-page image is fully visible.
-2. Enter a name and confirm the survey questions appear.
-3. Confirm the survey blocks submission until every question is answered.
-4. Submit one complete survey response.
+1. Open `/` and confirm the save-the-date image is fully visible.
+2. Confirm the form blocks submission until name, email, mobile, speciality and state are filled.
+3. Confirm an invalid email or mobile number is rejected.
+4. Submit one complete registration.
 5. Open `/admin/login` and sign in with `ADMIN_PASSWORD`.
-6. Confirm the new response appears at the top of the admin table.
+6. Confirm the new registration appears at the top of the admin table.
 7. Test the Excel export button.
 8. Confirm `/admin` redirects to `/admin/login` when signed out.
 

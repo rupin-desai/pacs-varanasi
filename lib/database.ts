@@ -2,32 +2,40 @@ import { ObjectId } from "mongodb";
 
 import { getDb } from "@/lib/mongodb";
 
-export const SURVEY_RESPONSES_COLLECTION = "survey_responses";
+export const REGISTRATIONS_COLLECTION = "registrations";
 
-export type SurveyResponseDocument = {
+export type RegistrationDocument = {
   _id?: ObjectId;
   fullName: string;
-  answers: Record<string, string | string[]>;
+  email: string;
+  mobile: string;
+  speciality: string;
+  state: string;
+  city: string;
   createdAt: Date;
   updatedAt: Date;
 };
 
 let indexesPromise: Promise<void> | null = null;
 
-export async function getSurveyResponsesCollection() {
+export async function getRegistrationsCollection() {
   const db = await getDb();
 
-  return db.collection<SurveyResponseDocument>(SURVEY_RESPONSES_COLLECTION);
+  return db.collection<RegistrationDocument>(REGISTRATIONS_COLLECTION);
 }
 
 export async function ensureDatabaseIndexes() {
   if (!indexesPromise) {
     indexesPromise = (async () => {
-      const responses = await getSurveyResponsesCollection();
+      const registrations = await getRegistrationsCollection();
 
-      await responses.createIndex(
+      await registrations.createIndex(
         { createdAt: -1 },
-        { name: "survey_response_created_at_desc" }
+        { name: "registration_created_at_desc" }
+      );
+      await registrations.createIndex(
+        { email: 1 },
+        { name: "registration_email" }
       );
     })();
   }

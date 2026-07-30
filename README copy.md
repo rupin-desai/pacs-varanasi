@@ -1,14 +1,13 @@
-# National SARD-ILD Symposium Registration
+# Pulmonary Fibrosis Symposium — Varanasi Registration
 
-Simple Next.js 16 registration app for the **National SARD-ILD Symposium**.
+Simple Next.js 16 registration app for the **Pulmonary Fibrosis Symposium**, Varanasi (Tuesday, 11 August 2026, 03:00 pm – 06:00 pm).
 
 ## What it does
 
 - Public landing page at `/`
-- Poster shown fully on the landing page
-- Registration form with required name, email, mobile, speciality, and state
-- Agenda table extracted from `public/details.jpg`
-- Agenda PDF download button using `public/SARD ILD SYMPOSIUM_Agenda (1).pdf`
+- Save-the-date shown fully on the landing page (`public/varanasi-page-1.jpg`, rendered from `public/varanasi-save-the-date.pdf`)
+- Single-step registration form: required name, email, mobile, speciality and state, plus optional city
+- Registrations stored in the `registrations` MongoDB collection via `POST /api/register`
 - Admin login at `/admin/login`
 - Admin dashboard at `/admin`
 - MongoDB-backed registration storage

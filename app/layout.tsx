@@ -10,9 +10,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "SARD-ILD Symposium — Post Meeting Survey",
+  title: "Pulmonary Fibrosis Symposium, Varanasi — Registration",
   description:
-    "Post meeting survey and admin dashboard for the National SARD-ILD Symposium.",
+    "Register for the Pulmonary Fibrosis Symposium in Varanasi on Tuesday, 11 August 2026, 03:00 pm to 06:00 pm. Registration is free but mandatory.",
 };
 
 export default function RootLayout({

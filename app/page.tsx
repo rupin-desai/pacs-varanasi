@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import { SurveyForm } from "@/components/survey-form";
+import { RegistrationForm } from "@/components/registration-form";
 import { Card, CardContent } from "@/components/ui/card";
-import { EVENT_IMAGE_PATH } from "@/lib/survey-data";
+import { EVENT_IMAGE_PATH } from "@/lib/registration-data";
 
 export default function HomePage() {
   return (
@@ -27,7 +27,7 @@ export default function HomePage() {
           </section>
 
           <aside className="space-y-6 xl:sticky xl:top-6">
-            <SurveyForm />
+            <RegistrationForm />
           </aside>
         </div>
       </div>

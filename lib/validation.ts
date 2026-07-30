@@ -1,47 +1,35 @@
 import { z } from "zod";
 
-import { SURVEY_QUESTIONS, type SurveyQuestion } from "@/lib/survey-data";
+import { SPECIALITY_OPTIONS, STATE_OPTIONS } from "@/lib/options";
 
-function buildAnswersSchema() {
-  const shape: Record<string, z.ZodTypeAny> = {};
+// Accepts the ways doctors actually type an Indian mobile number
+// (+91 98765 43210, 098765-43210, 9876543210) and normalises to 10 digits.
+export function normalizeMobile(value: string) {
+  const digits = value.replace(/\D/g, "");
 
-  for (const question of SURVEY_QUESTIONS as readonly SurveyQuestion[]) {
-    const allowed = new Set<string>(question.options);
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
 
-    if (question.type === "single") {
-      shape[question.key] = z
-        .string()
-        .trim()
-        .min(1, `${question.title} is required`)
-        .refine(
-          (v) => allowed.has(v) || (question.allowOther ? v.length > 0 : false),
-          { message: `Select a valid option for ${question.title}` }
-        );
-    } else {
-      const max = question.maxSelections ?? question.options.length;
-      shape[question.key] = z
-        .array(z.string().trim().min(1))
-        .min(1, `Select at least one option for ${question.title}`)
-        .max(max, `Select up to ${max} options for ${question.title}`)
-        .refine(
-          (values) =>
-            values.every(
-              (v) => allowed.has(v) || (question.allowOther ? v.length > 0 : false)
-            ),
-          { message: `Select valid options for ${question.title}` }
-        );
-    }
-  }
-
-  return z.object(shape);
+  return digits;
 }
 
-export const surveyAnswersSchema = buildAnswersSchema();
-
-export const surveyResponseSchema = z.object({
-  fullName: z.string().trim().min(1, "Name is required").max(120, "Name is too long"),
-  answers: surveyAnswersSchema,
+export const registrationSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(1, "Name is required")
+    .max(120, "Name is too long"),
+  email: z.email("Enter a valid email id").trim().max(160, "Email is too long"),
+  mobile: z
+    .string()
+    .transform(normalizeMobile)
+    .refine((v) => /^[6-9]\d{9}$/.test(v), "Enter a valid 10-digit mobile number"),
+  speciality: z.enum(SPECIALITY_OPTIONS, "Select your speciality"),
+  state: z.enum(STATE_OPTIONS, "Select your state"),
+  city: z.string().trim().max(80, "City is too long").default(""),
 });
+
+export type RegistrationInput = z.infer<typeof registrationSchema>;
 
 export const adminLoginSchema = z.object({
   password: z.string().min(1, "Password is required"),

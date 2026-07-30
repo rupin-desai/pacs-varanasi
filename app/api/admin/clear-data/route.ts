@@ -4,7 +4,7 @@ import { getAdminSession } from "@/lib/auth";
 import { CLEAR_ALL_REGISTRATIONS_CONFIRMATION } from "@/lib/admin-actions";
 import {
   ensureDatabaseIndexes,
-  getSurveyResponsesCollection,
+  getRegistrationsCollection,
 } from "@/lib/database";
 import { buildExternalUrl } from "@/lib/request-url";
 
@@ -13,10 +13,10 @@ import { buildExternalUrl } from "@/lib/request-url";
 // When unset, the browser-triggered GET clear is disabled entirely.
 const CLEAR_CONFIRM_SLUG = process.env.ADMIN_CLEAR_SLUG?.trim() ?? "";
 
-async function clearAllResponses() {
+async function clearAllRegistrations() {
   await ensureDatabaseIndexes();
-  const responses = await getSurveyResponsesCollection();
-  const result = await responses.deleteMany({});
+  const registrations = await getRegistrationsCollection();
+  const result = await registrations.deleteMany({});
   return result.deletedCount;
 }
 
@@ -47,12 +47,12 @@ export async function GET(request: Request) {
     );
   }
 
-  const deletedResponses = await clearAllResponses();
+  const deletedRegistrations = await clearAllRegistrations();
 
   return NextResponse.json({
     ok: true,
-    deletedResponses,
-    message: `Cleared ${deletedResponses} survey response(s).`,
+    deletedRegistrations,
+    message: `Cleared ${deletedRegistrations} registration(s).`,
   });
 }
 
@@ -77,10 +77,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const deletedResponses = await clearAllResponses();
+  const deletedRegistrations = await clearAllRegistrations();
 
   return NextResponse.json({
     ok: true,
-    deletedResponses,
+    deletedRegistrations,
   });
 }

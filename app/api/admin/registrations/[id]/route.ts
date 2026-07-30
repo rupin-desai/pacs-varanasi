@@ -5,7 +5,7 @@ import { getAdminSession } from "@/lib/auth";
 import { DELETE_REGISTRATION_CONFIRMATION } from "@/lib/admin-actions";
 import {
   ensureDatabaseIndexes,
-  getSurveyResponsesCollection,
+  getRegistrationsCollection,
 } from "@/lib/database";
 
 export async function DELETE(
@@ -35,26 +35,26 @@ export async function DELETE(
 
   if (!ObjectId.isValid(id)) {
     return NextResponse.json(
-      { error: "Invalid response id." },
+      { error: "Invalid registration id." },
       { status: 400 }
     );
   }
 
   await ensureDatabaseIndexes();
-  const responses = await getSurveyResponsesCollection();
-  const result = await responses.deleteOne({
+  const registrations = await getRegistrationsCollection();
+  const result = await registrations.deleteOne({
     _id: new ObjectId(id),
   });
 
   if (!result.deletedCount) {
     return NextResponse.json(
-      { error: "Response not found." },
+      { error: "Registration not found." },
       { status: 404 }
     );
   }
 
   return NextResponse.json({
     ok: true,
-    deletedResponseId: id,
+    deletedRegistrationId: id,
   });
 }
