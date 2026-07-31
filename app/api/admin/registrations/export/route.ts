@@ -22,7 +22,6 @@ export async function GET(request: Request) {
     Name: registration.fullName,
     "Email Id": registration.email,
     Mobile: registration.mobile,
-    Speciality: registration.speciality,
     State: registration.state,
     City: registration.city,
   }));

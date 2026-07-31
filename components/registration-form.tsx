@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { SPECIALITY_OPTIONS, STATE_OPTIONS } from "@/lib/options";
+import { STATE_OPTIONS } from "@/lib/options";
 import {
   REGISTRATION_SUBTITLE,
   REGISTRATION_TITLE,
@@ -25,7 +25,6 @@ const EMPTY_FORM = {
   fullName: "",
   email: "",
   mobile: "",
-  speciality: "",
   state: "",
   city: "",
 };
@@ -178,13 +177,6 @@ export function RegistrationForm() {
             placeholder="Enter Mobile *"
             value={values.mobile}
             onChange={(event) => setField("mobile", event.target.value)}
-          />
-          <SelectField
-            name="speciality"
-            options={SPECIALITY_OPTIONS}
-            placeholder="Select Speciality *"
-            value={values.speciality}
-            onChange={(value) => setField("speciality", value)}
           />
           <SelectField
             name="state"

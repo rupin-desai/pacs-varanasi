@@ -88,7 +88,6 @@ export default async function AdminPage() {
                     <TableHead className="whitespace-nowrap">Name</TableHead>
                     <TableHead className="whitespace-nowrap">Email Id</TableHead>
                     <TableHead className="whitespace-nowrap">Mobile</TableHead>
-                    <TableHead className="whitespace-nowrap">Speciality</TableHead>
                     <TableHead className="whitespace-nowrap">State</TableHead>
                     <TableHead className="whitespace-nowrap">City</TableHead>
                   </TableRow>
@@ -107,14 +106,13 @@ export default async function AdminPage() {
                         <TableCell className="whitespace-nowrap">
                           {registration.mobile}
                         </TableCell>
-                        <TableCell>{registration.speciality}</TableCell>
                         <TableCell>{registration.state}</TableCell>
                         <TableCell>{registration.city || "-"}</TableCell>
                       </TableRow>
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell className="text-muted-foreground" colSpan={7}>
+                      <TableCell className="text-muted-foreground" colSpan={6}>
                         No registrations have been submitted yet.
                       </TableCell>
                     </TableRow>

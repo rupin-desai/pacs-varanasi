@@ -6,7 +6,7 @@ Simple Next.js 16 registration app for the **Pulmonary Fibrosis Symposium**, Var
 
 - Public landing page at `/`
 - Save-the-date shown fully on the landing page (`public/varanasi-page-1.jpg`, rendered from `public/varanasi-save-the-date.pdf`)
-- Single-step registration form: required name, email, mobile, speciality and state, plus optional city
+- Single-step registration form: required name, email, mobile and state, plus optional city
 - Registrations stored in the `registrations` MongoDB collection via `POST /api/register`
 - Admin login at `/admin/login`
 - Admin dashboard at `/admin`

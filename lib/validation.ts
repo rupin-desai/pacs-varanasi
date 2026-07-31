@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { SPECIALITY_OPTIONS, STATE_OPTIONS } from "@/lib/options";
+import { STATE_OPTIONS } from "@/lib/options";
 
 // Accepts the ways doctors actually type an Indian mobile number
 // (+91 98765 43210, 098765-43210, 9876543210) and normalises to 10 digits.
@@ -24,7 +24,6 @@ export const registrationSchema = z.object({
     .string()
     .transform(normalizeMobile)
     .refine((v) => /^[6-9]\d{9}$/.test(v), "Enter a valid 10-digit mobile number"),
-  speciality: z.enum(SPECIALITY_OPTIONS, "Select your speciality"),
   state: z.enum(STATE_OPTIONS, "Select your state"),
   city: z.string().trim().max(80, "City is too long").default(""),
 });

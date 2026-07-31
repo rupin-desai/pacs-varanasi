@@ -1,13 +1,3 @@
-export const SPECIALITY_OPTIONS = [
-  "Pulmonologist",
-  "Rheumatologist",
-  "General Physician",
-  "Internal Medicine",
-  "Chest Physician",
-  "Critical Care",
-  "Other",
-] as const;
-
 export const STATE_OPTIONS = [
   "Andaman and Nicobar Islands",
   "Andhra Pradesh",

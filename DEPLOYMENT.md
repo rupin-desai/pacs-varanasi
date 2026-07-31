@@ -79,7 +79,7 @@ Expected result:
 ## 7. Smoke-test checklist
 
 1. Open `/` and confirm the save-the-date image is fully visible.
-2. Confirm the form blocks submission until name, email, mobile, speciality and state are filled.
+2. Confirm the form blocks submission until name, email, mobile and state are filled.
 3. Confirm an invalid email or mobile number is rejected.
 4. Submit one complete registration.
 5. Open `/admin/login` and sign in with `ADMIN_PASSWORD`.

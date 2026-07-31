@@ -9,7 +9,6 @@ export type RegistrationDocument = {
   fullName: string;
   email: string;
   mobile: string;
-  speciality: string;
   state: string;
   city: string;
   createdAt: Date;
