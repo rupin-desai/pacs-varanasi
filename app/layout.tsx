@@ -12,7 +12,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Pulmonary Fibrosis Symposium, Varanasi — Registration",
   description:
-    "Register for the Pulmonary Fibrosis Symposium in Varanasi on Tuesday, 11 August 2026, 03:00 pm to 06:00 pm. Registration is free but mandatory.",
+    "Register for the Pulmonary Fibrosis Symposium in Varanasi on Tuesday, 11 August 2026, 06:00 pm to 09:00 pm. Registration is free but mandatory.",
 };
 
 export default function RootLayout({

@@ -19,7 +19,7 @@ import {
 } from "@/lib/registration-data";
 
 const controlClassName =
-  "h-14 w-full rounded-full border-[1.5px] border-[#b6cff2] bg-white px-6 text-[1.05rem] font-medium text-[#17345c] shadow-none placeholder:text-[#36598c] focus-visible:border-[#114fbb] focus-visible:ring-3 focus-visible:ring-[#114fbb]/15";
+  "h-14 w-full rounded-full border-[1.5px] border-[color:var(--color-border-strong)] bg-white px-6 text-[1.05rem] font-medium text-[color:var(--color-ink)] shadow-none placeholder:text-[color:var(--color-muted-ink)] focus-visible:border-[color:var(--color-primary)] focus-visible:ring-3 focus-visible:ring-[color:var(--color-primary)]/15";
 
 const EMPTY_FORM = {
   fullName: "",
@@ -52,7 +52,7 @@ function SelectField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className={`${controlClassName} appearance-none pr-14 ${
-          value ? "" : "text-[#36598c]"
+          value ? "" : "text-[color:var(--color-muted-ink)]"
         }`}
       >
         <option disabled value="">
@@ -66,7 +66,7 @@ function SelectField({
       </select>
       <ChevronDownIcon
         aria-hidden
-        className="pointer-events-none absolute top-1/2 right-6 size-5 -translate-y-1/2 text-[#36598c]"
+        className="pointer-events-none absolute top-1/2 right-6 size-5 -translate-y-1/2 text-[color:var(--color-muted-ink)]"
       />
     </div>
   );
@@ -115,9 +115,9 @@ export function RegistrationForm() {
 
   if (registered) {
     return (
-      <Card className="rounded-[2rem] border border-[color:var(--color-border-strong)] bg-white/96 shadow-[0_24px_60px_rgba(10,71,168,0.12)]">
+      <Card className="rounded-[2rem] border border-[color:var(--color-border-strong)] bg-white/96 shadow-[0_24px_60px_rgba(180,39,45,0.12)]">
         <CardContent className="flex flex-col items-center gap-3 px-6 py-16 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[color:var(--color-surface-soft)] text-3xl text-[color:var(--color-accent-orange)]">
             ✓
           </div>
           <CardTitle className="text-2xl font-semibold text-[color:var(--color-primary)]">
@@ -133,7 +133,7 @@ export function RegistrationForm() {
   }
 
   return (
-    <Card className="rounded-[2rem] border border-[color:var(--color-border-strong)] bg-white/96 shadow-[0_24px_60px_rgba(10,71,168,0.12)]">
+      <Card className="rounded-[2rem] border border-[color:var(--color-border-strong)] bg-white/96 shadow-[0_24px_60px_rgba(180,39,45,0.12)]">
       <CardHeader className="space-y-3 pb-0">
         <div className="inline-flex w-fit rounded-full border border-[color:var(--color-border-soft)] bg-[color:var(--color-surface-soft)] px-3 py-1 text-[11px] font-semibold tracking-[0.22em] text-[color:var(--color-primary)] uppercase">
           Registration
@@ -202,7 +202,7 @@ export function RegistrationForm() {
 
           <Button
             disabled={submitting}
-            className="h-14 w-full rounded-full bg-[linear-gradient(135deg,var(--color-primary),#0c59d0)] text-base font-semibold tracking-[0.08em] text-white uppercase shadow-[0_18px_35px_rgba(17,79,187,0.28)] hover:opacity-95"
+            className="h-14 w-full rounded-full bg-[linear-gradient(135deg,var(--color-primary),var(--color-accent-orange))] text-base font-semibold tracking-[0.08em] text-white uppercase shadow-[0_18px_35px_rgba(180,39,45,0.28)] hover:opacity-95"
             type="submit"
           >
             {submitting ? "Registering..." : "Register"}
